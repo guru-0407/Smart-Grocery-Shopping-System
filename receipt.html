@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Receipt</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1 style="text-align:center">Payment Successful ✔</h1>
+
+<h2 style="text-align:center">Receipt</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>Item</th>
+<th>Price</th>
+<th>Qty</th>
+<th>Total</th>
+</tr>
+</thead>
+
+<tbody id="receiptItems"></tbody>
+
+</table>
+
+<h2 id="grandTotal" style="text-align:center"></h2>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || []
+
+let table=document.getElementById("receiptItems")
+
+let total=0
+
+cart.forEach(item=>{
+
+let itemTotal=item.price*item.qty
+
+let row=document.createElement("tr")
+
+row.innerHTML=
+`<td>${item.name}</td>
+<td>&#8377;${item.price}</td>
+<td>${item.qty}</td>
+<td>&#8377;${itemTotal}</td>`
+
+table.appendChild(row)
+
+total+=itemTotal
+
+})
+
+document.getElementById("grandTotal").innerHTML="Total Paid: &#8377;"+total
+
+localStorage.clear()
+
+</script>
+
+</body>
+</html>
